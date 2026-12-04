@@ -5,7 +5,7 @@
   "scripts": {
     "start": "tsx index.ts",
     "demo:offboard": "ASYMPTA_SCENARIO=offboard tsx index.ts",
-    "test": "tsx --test task-kernel.test.ts",
+    "test": "tsx --no-cache --test task-kernel.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

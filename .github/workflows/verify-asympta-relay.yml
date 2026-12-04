@@ -37,4 +37,7 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
       - name: Python lab syntax
-        run: python3 -m py_compile lab.py
+        run: |
+          cache="$(mktemp -d "$RUNNER_TEMP/relay-python.XXXXXX")"
+          trap 'rm -rf -- "$cache"' EXIT
+          PYTHONPYCACHEPREFIX="$cache" python3 -m py_compile lab.py
